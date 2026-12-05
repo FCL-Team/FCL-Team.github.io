@@ -1,64 +1,74 @@
 {
-  "generatedAt": "2026-11-25T16:39:06.193Z",
+  "generatedAt": "2026-12-05T15:17:48.306Z",
   "source": "https://github.com/FCL-Team/FoldCraftLauncher",
   "stats": {
-    "stars": 5270,
-    "forks": 390,
+    "stars": 5320,
+    "forks": 407,
     "contributors": 33,
-    "releases": 199,
-    "totalDownloads": 9657618
+    "releases": 201,
+    "totalDownloads": 9775384
   },
   "latest": {
-    "tag": "1.3.4.8",
-    "versionName": "1.3.4.8",
-    "versionCode": 1348,
-    "date": "2026.11.22",
-    "publishedAt": "2026-11-22T03:03:46Z",
-    "releaseUrl": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.4.8",
-    "netdiskUrl": "https://pan.quark.cn/s/5175c32001af",
+    "tag": "1.3.5.0",
+    "versionName": "1.3.5.0",
+    "versionCode": 1350,
+    "date": "2026.12.02",
+    "publishedAt": "2026-12-02T03:21:14Z",
+    "releaseUrl": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.5.0",
+    "netdiskUrl": "https://pan.quark.cn/s/86531154be33",
     "changelog": {
-      "en": "(Translated from Chinese by AI)\n1. Fixed a launch crash on MC 26.2 versions with the Vulkan backend: the FML early loading screen is now disabled together with the Vulkan backend, while an explicitly selected OpenGL backend keeps the mod loading animation (#2029)\n2. Fixed libshaderc in LWJGL 3.4.1 missing SPIRV-Tools symbols such as spvFuzzerOptions and spvReducerOptions; the natives were rebuilt and the runtime asset version is refreshed so the updated libraries are unpacked on the next launch\n3. Fixed mouse buttons staying pressed after returning to the game with Cleanroom 0.7.x (SDL input) (#2023)\n4. Fixed ancient Alpha versions being mistaken for April Fools versions and triggering the Vulkan check (#2028)\n5. Fixed 11w49a to 12w01a snapshots failing to launch (#2033)\n6. The pre-launch Vulkan check now reuses cached detection results, and unsupported devices are told to switch to the OpenGL backend\n7. Fixed a startup error caused by the SDL gamepad HID manager being created before libSDL3 was loaded\n8. Updated the built-in version list with 26.3-rc, 26.4 snapshots and the 2.0 April Fools versions",
-      "zh": "(若启动器内下载缓慢请使用网盘下载,64位的请下载arm64，不知道该下哪个的请下载all）\n1.修复带 Vulkan 后端的 MC 26.2 启动崩溃：随 Vulkan 后端关闭 FML 早期加载屏，显式选择 OpenGL 后端时仍保留模组加载动画 (#2029)\n2.修复 LWJGL 3.4.1 的 libshaderc 缺少 spvFuzzerOptions、spvReducerOptions 等 SPIRV-Tools 符号的问题，重新构建 natives 并刷新资源版本号，下次启动自动重新解压\n3.修复 Cleanroom 0.7.x（SDL 输入）返回游戏后鼠标按键卡在按下状态的问题 (#2023)\n4.修复远古 Alpha 版本被误判为愚人节版本并触发 Vulkan 检测的问题 (#2028)\n5.修复 11w49a~12w01a 快照无法正常启动的问题 (#2033)\n6.Vulkan 启动校验复用已有检测结果，设备不支持时提示可在版本设置中改用 OpenGL 后端启动\n7.修复 SDL 手柄 HID 管理器在 libSDL3 加载前被创建导致的启动报错\n8.更新内置版本列表，新增 26.3-rc、26.4 快照与 2.0 愚人节版本"
+      "en": "(Translated from Chinese by AI)\n1. Added a new UI Scale option in launcher settings with six levels (75% / 100% / 125% / 150% / 175% / 200%); it overrides densityDpi to scale the launcher and in-game UI proportionally, applies immediately after switching, and leaves the display untouched at the default 100% (#2041)\n2. Optimized control layout loading and startup scanning: the new LayoutMetadataScanner scans layout files byte by byte and skips key data, so startup and list loading no longer get slower as layouts grow more complex (#2031)\n3. Optimized layout editing to save explicitly on demand, so loading or editing one layout no longer parses every other layout in the list and writes them all back to disk (#2031)\n4. Fixed opening launcher dialogs such as quick input or send key triggering the in-game pause: SDL focus now follows the activity's foreground state instead of window focus, so a dialog briefly stealing focus no longer forwards a focus loss (#2051)\n5. Fixed screenshots being stretched and cropped on the controller download page: each list item now uses an aspect-preserving layout, and Glide decoding is capped at 1280 with explicit downsampling (#2044)",
+      "zh": "(若启动器内下载缓慢请使用网盘下载,64位的请下载arm64，不知道该下哪个的请下载all）\n1.新增：启动器设置新增「UI 缩放」，提供 75% / 100% / 125% / 150% / 175% / 200% 六档，按档位覆盖 densityDpi 等比缩放启动器与游戏内界面，切换后立即生效，默认 100% 保持系统原生显示 (#2041)\n2.优化：控制布局加载与启动扫描速度，新增 LayoutMetadataScanner 按字节扫描布局文件并跳过按键数据，启动与列表加载不再随布局复杂程度变慢 (#2031)\n3.优化：布局编辑改为显式按需保存，加载或编辑任意布局不再把列表内其余布局完整解析后写盘 (#2031)\n4.修复：打开快捷输入、发送键值等启动器弹窗会触发游戏暂停的问题，SDL 焦点改为跟随活动前后台状态，弹窗短暂抢焦点不再转发失焦 (#2051)\n5.修复：控件下载页截图被拉伸裁剪的问题，截图列表条目改用自适应宽高的布局，Glide 解码尺寸封顶 1280 并显式降采样 (#2044)"
     },
     "assets": [
       {
         "arch": "arm64-v8a",
-        "name": "FCL-release-1.3.4.8-arm64-v8a.apk",
-        "size": 168885844,
-        "downloads": 25761,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.4.8/FCL-release-1.3.4.8-arm64-v8a.apk"
+        "name": "FCL-release-1.3.5.0-arm64-v8a.apk",
+        "size": 167178700,
+        "downloads": 28335,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.0/FCL-release-1.3.5.0-arm64-v8a.apk"
       },
       {
         "arch": "all",
-        "name": "FCL-release-1.3.4.8-all.apk",
-        "size": 322674382,
-        "downloads": 6368,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.4.8/FCL-release-1.3.4.8-all.apk"
+        "name": "FCL-release-1.3.5.0-all.apk",
+        "size": 315094214,
+        "downloads": 7104,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.0/FCL-release-1.3.5.0-all.apk"
       },
       {
         "arch": "armeabi-v7a",
-        "name": "FCL-release-1.3.4.8-armeabi-v7a.apk",
-        "size": 161438510,
-        "downloads": 360,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.4.8/FCL-release-1.3.4.8-armeabi-v7a.apk"
+        "name": "FCL-release-1.3.5.0-armeabi-v7a.apk",
+        "size": 160270058,
+        "downloads": 442,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.0/FCL-release-1.3.5.0-armeabi-v7a.apk"
       },
       {
         "arch": "x86_64",
-        "name": "FCL-release-1.3.4.8-x86_64.apk",
-        "size": 174063026,
-        "downloads": 304,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.4.8/FCL-release-1.3.4.8-x86_64.apk"
+        "name": "FCL-release-1.3.5.0-x86_64.apk",
+        "size": 172078946,
+        "downloads": 310,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.0/FCL-release-1.3.5.0-x86_64.apk"
       },
       {
         "arch": "x86",
-        "name": "FCL-release-1.3.4.8-x86.apk",
-        "size": 163862335,
-        "downloads": 105,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.4.8/FCL-release-1.3.4.8-x86.apk"
+        "name": "FCL-release-1.3.5.0-x86.apk",
+        "size": 162226395,
+        "downloads": 169,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.0/FCL-release-1.3.5.0-x86.apk"
       }
     ]
   },
   "recent": [
+    {
+      "tag": "1.3.4.9",
+      "publishedAt": "2026-11-27T04:00:40Z",
+      "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.4.9"
+    },
+    {
+      "tag": "1.3.4.8",
+      "publishedAt": "2026-11-22T03:03:46Z",
+      "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.4.8"
+    },
     {
       "tag": "1.3.4.7",
       "publishedAt": "2026-11-17T02:24:29Z",
@@ -78,16 +88,6 @@
       "tag": "1.3.4.4",
       "publishedAt": "2026-11-02T02:38:15Z",
       "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.4.4"
-    },
-    {
-      "tag": "1.3.4.3",
-      "publishedAt": "2026-10-30T01:34:06Z",
-      "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.4.3"
-    },
-    {
-      "tag": "1.3.4.2",
-      "publishedAt": "2026-10-25T02:07:28Z",
-      "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.4.2"
     }
   ]
 }
