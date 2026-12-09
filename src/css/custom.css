@@ -26,6 +26,7 @@
 
   --fcl-accent: #0e7490;
   --fcl-accent-soft: #0891b2;
+  --fcl-accent-hover: #0aaacf;
   --fcl-blue: #2563eb;
   --fcl-indigo: #6366f1;
   --fcl-accent-ink: #04121d;
@@ -73,6 +74,7 @@
 
   --fcl-accent: #22d3ee;
   --fcl-accent-soft: #67e8f9;
+  --fcl-accent-hover: #22d3ee;
   --fcl-blue: #60a5fa;
   --fcl-indigo: #818cf8;
   --fcl-accent-ink: #04121d;
@@ -357,6 +359,7 @@ body {
 
 .fcl-btn--primary:hover {
   color: var(--fcl-accent-ink);
+  background: var(--fcl-accent-hover);
   box-shadow: 0 18px 42px -14px rgba(34, 211, 238, 0.8);
 }
 
