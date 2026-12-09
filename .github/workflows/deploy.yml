@@ -35,19 +35,22 @@ jobs:
       - name: Build website
         run: npm run build
 
+      # Pages publishing only exists on the canonical repository. Forks still get
+      # the build check above, but must not run configure-pages/deploy, otherwise
+      # every push to a fork fails with "Pages is not enabled for this repository".
       - name: Configure GitHub Pages
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.repository == 'FCL-Team/FCL-Team.github.io'
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.repository == 'FCL-Team/FCL-Team.github.io'
         uses: actions/upload-pages-artifact@v3
         with:
           path: build
 
   deploy:
     name: Deploy
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.repository == 'FCL-Team/FCL-Team.github.io'
     needs: build
     runs-on: ubuntu-latest
     environment:
