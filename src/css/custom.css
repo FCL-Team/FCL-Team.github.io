@@ -26,6 +26,7 @@
 
   --fcl-accent: #0e7490;
   --fcl-accent-soft: #0891b2;
+  --fcl-accent-hover: #0aaacf;
   --fcl-blue: #2563eb;
   --fcl-indigo: #6366f1;
   --fcl-accent-ink: #04121d;
@@ -73,6 +74,7 @@
 
   --fcl-accent: #22d3ee;
   --fcl-accent-soft: #67e8f9;
+  --fcl-accent-hover: #22d3ee;
   --fcl-blue: #60a5fa;
   --fcl-indigo: #818cf8;
   --fcl-accent-ink: #04121d;
@@ -357,6 +359,7 @@ body {
 
 .fcl-btn--primary:hover {
   color: var(--fcl-accent-ink);
+  background: var(--fcl-accent-hover);
   box-shadow: 0 18px 42px -14px rgba(34, 211, 238, 0.8);
 }
 
@@ -1693,4 +1696,129 @@ body {
 [class*='searchContextInput']:focus {
   outline: none !important;
   border-color: var(--fcl-accent) !important;
+}
+
+/* -------------------------------------------------------------------------
+ * Download safety notice (site-wide modal, src/components/Notice)
+ * ---------------------------------------------------------------------- */
+.fcl-notice {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(4, 8, 15, 0.72);
+  backdrop-filter: blur(6px);
+  animation: fcl-notice-fade 0.18s ease-out;
+}
+
+[data-theme='light'] .fcl-notice {
+  background: rgba(15, 23, 42, 0.34);
+}
+
+.fcl-notice__dialog {
+  width: min(560px, 100%);
+  max-height: min(82vh, 660px);
+  overflow-y: auto;
+  padding: 1.6rem 1.7rem 1.7rem;
+  border: 1px solid var(--fcl-border);
+  border-radius: 20px;
+  background: var(--fcl-surface);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+  animation: fcl-notice-pop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fcl-notice__head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.fcl-notice__badge {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  color: var(--fcl-accent);
+}
+
+.fcl-notice__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.fcl-notice__body {
+  margin-top: 1.1rem;
+}
+
+.fcl-notice__lead {
+  margin: 0 0 1.1rem;
+  color: var(--fcl-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.fcl-notice__line {
+  margin: 0 0 0.6rem;
+  color: var(--ifm-font-color-base);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.fcl-notice__line:last-child {
+  margin-bottom: 0;
+}
+
+.fcl-notice__line--warn {
+  color: #b45309;
+}
+
+[data-theme='dark'] .fcl-notice__line--warn {
+  color: #fbbf24;
+}
+
+.fcl-notice__close {
+  width: 100%;
+  margin-top: 1.3rem;
+}
+
+@keyframes fcl-notice-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fcl-notice-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .fcl-notice {
+    padding: 1rem;
+  }
+
+  .fcl-notice__dialog {
+    padding: 1.25rem 1.15rem 1.35rem;
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fcl-notice,
+  .fcl-notice__dialog {
+    animation: none;
+  }
 }

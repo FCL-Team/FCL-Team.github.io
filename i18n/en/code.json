@@ -1061,5 +1061,29 @@
   "download.support.afdian": {
     "message": "Afdian",
     "description": "Download page"
+  },
+  "notice.safety.title": {
+    "message": "Download safety notice",
+    "description": "Download safety notice heading"
+  },
+  "notice.safety.intro": {
+    "message": "Please get FCL only from the channels listed below. Even when files elsewhere are byte-identical, their delivery cannot be trusted.",
+    "description": "Download safety notice introduction"
+  },
+  "notice.safety.official": {
+    "message": "Official: fcl-team.github.io, the GitHub Pages site built from this repository; its download page links straight to GitHub Releases.",
+    "description": "Official channel, one plain sentence"
+  },
+  "notice.safety.community": {
+    "message": "Community: foldcraftlauncher.cn, the community-endorsed download site - fully open source and running reliably for two years.",
+    "description": "Community download site, one plain sentence"
+  },
+  "notice.safety.fake": {
+    "message": "Impostors: fclstart.cn and fclmc.cn hand out cloud-drive copies while pretending to be official. The file hashes match the official build, but the links and page content are not controlled and could be swapped for promotions or bundled installers.",
+    "description": "Impostor sites warning, one plain sentence"
+  },
+  "notice.safety.dismiss": {
+    "message": "I understand",
+    "description": "Dismiss the download safety notice"
   }
 }
