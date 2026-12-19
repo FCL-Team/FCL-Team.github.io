@@ -1,7 +1,7 @@
 [
   {
     "login": "ShirosakiMio",
-    "contributions": 2292,
+    "contributions": 2313,
     "avatar": "/img/contributors/ShirosakiMio.png",
     "url": "https://github.com/ShirosakiMio"
   },
@@ -18,6 +18,12 @@
     "url": "https://github.com/Vera-Firefly"
   },
   {
+    "login": "weblate",
+    "contributions": 37,
+    "avatar": "/img/contributors/weblate.png",
+    "url": "https://github.com/weblate"
+  },
+  {
     "login": "WesleyVanNeck",
     "contributions": 37,
     "avatar": "/img/contributors/WesleyVanNeck.png",
@@ -28,12 +34,6 @@
     "contributions": 35,
     "avatar": "/img/contributors/Reset1712.png",
     "url": "https://github.com/Reset1712"
-  },
-  {
-    "login": "weblate",
-    "contributions": 35,
-    "avatar": "/img/contributors/weblate.png",
-    "url": "https://github.com/weblate"
   },
   {
     "login": "zkitefly",
@@ -100,6 +100,12 @@
     "contributions": 2,
     "avatar": "/img/contributors/CiiLu.png",
     "url": "https://github.com/CiiLu"
+  },
+  {
+    "login": "nasister",
+    "contributions": 2,
+    "avatar": "/img/contributors/nasister.png",
+    "url": "https://github.com/nasister"
   },
   {
     "login": "TNTyep520",

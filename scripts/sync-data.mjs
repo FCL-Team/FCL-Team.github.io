@@ -5,13 +5,16 @@
  *   npm run sync:data
  *
  * Pulls the latest release, its changelog (English and Chinese), download
- * assets and repository statistics from GitHub, then writes:
+ * assets and repository statistics, then writes:
  *
  *   src/data/releases.json
  *   src/data/contributors.json
  *   static/img/contributors/*.png   (only missing avatars)
  *
- * Requires network access to api.github.com and raw.githubusercontent.com.
+ * version_map.json is read from the Gitee mirror first — the same source the
+ * launcher uses for update checks in mainland China — and falls back to
+ * raw.githubusercontent.com. The GitHub API is best effort: when it cannot be
+ * reached the previous values are kept and only the version data is refreshed.
  */
 
 import fs from 'node:fs';
@@ -22,6 +25,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = 'FCL-Team/FoldCraftLauncher';
 const API = 'https://api.github.com/repos/' + REPO;
 const RAW = 'https://raw.githubusercontent.com/' + REPO + '/main';
+const RELEASES = 'https://github.com/' + REPO + '/releases';
+const VERSION_MAP_SOURCES = [
+  'https://gitee.com/fcl-team/FCL-Repo/raw/main/res/version_map.json',
+  RAW + '/version_map.json',
+];
 const HEADERS = {
   'User-Agent': 'fcl-website-sync',
   Accept: 'application/vnd.github+json',
@@ -37,6 +45,15 @@ async function getJson(url) {
   return response.json();
 }
 
+async function getJsonOrNull(url) {
+  try {
+    return await getJson(url);
+  } catch (error) {
+    console.warn('Skipped ' + url + ': ' + error.message);
+    return null;
+  }
+}
+
 async function getText(url) {
   const response = await fetch(url, {headers: HEADERS});
   if (!response.ok) {
@@ -45,17 +62,49 @@ async function getText(url) {
   return response.text();
 }
 
+function readJson(relativePath) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(ROOT, relativePath), 'utf8'));
+  } catch (error) {
+    return null;
+  }
+}
+
 function archOf(assetName) {
   const match = assetName.match(/FCL-release-[^-]+-(.+)\.apk$/);
   return match ? match[1] : 'unknown';
 }
 
+function newestEntry(versionMap) {
+  const entries = Array.isArray(versionMap) ? versionMap : [versionMap];
+  return entries.reduce(
+    (newest, entry) =>
+      !newest || entry.versionCode > newest.versionCode ? entry : newest,
+    null,
+  );
+}
+
+async function fetchVersionMap() {
+  for (const url of VERSION_MAP_SOURCES) {
+    try {
+      return JSON.parse(await getText(url));
+    } catch (error) {
+      console.warn('Version map source failed: ' + url + ': ' + error.message);
+    }
+  }
+  throw new Error('No version map source reachable');
+}
+
 async function fetchAllReleases() {
   const releases = [];
   for (let page = 1; page <= 5; page += 1) {
-    const batch = await getJson(
-      API + '/releases?per_page=100&page=' + page,
-    );
+    let batch;
+    try {
+      batch = await getJson(API + '/releases?per_page=100&page=' + page);
+    } catch (error) {
+      console.warn('Skipped releases page ' + page + ': ' + error.message);
+      return null;
+    }
     releases.push(...batch);
     if (batch.length < 100) {
       break;
@@ -64,41 +113,66 @@ async function fetchAllReleases() {
   return releases;
 }
 
+function assetsFromNamingScheme(versionName) {
+  return ARCH_ORDER.map((arch) => {
+    const name = 'FCL-release-' + versionName + '-' + arch + '.apk';
+    return {
+      arch,
+      name,
+      url: RELEASES + '/download/' + versionName + '/' + name,
+    };
+  });
+}
+
 async function main() {
+  const previous = readJson('src/data/releases.json');
+
+  console.log('Fetching version_map.json...');
+  const current = newestEntry(await fetchVersionMap());
+
   console.log('Fetching repository information...');
-  const repo = await getJson(API);
+  const repo = await getJsonOrNull(API);
 
   console.log('Fetching releases...');
   const releases = await fetchAllReleases();
-
-  console.log('Fetching version_map.json...');
-  const versionMap = JSON.parse(await getText(RAW + '/version_map.json'));
-  const current = Array.isArray(versionMap) ? versionMap[0] : versionMap;
-  const latestRelease =
-    releases.find((release) => release.tag_name === current.versionName) ||
-    releases[0];
+  const latestRelease = releases
+    ? releases.find((release) => release.tag_name === current.versionName) ||
+      releases[0]
+    : null;
 
   const changelogFor = (lang) => {
     const entry = (current.description || []).find((item) => item.lang === lang);
     return entry ? entry.text : '';
   };
 
-  const assets = (latestRelease.assets || [])
-    .map((asset) => ({
-      arch: archOf(asset.name),
-      name: asset.name,
-      size: asset.size,
-      downloads: asset.download_count,
-      url: asset.browser_download_url,
-    }))
-    .sort(
-      (a, b) => ARCH_ORDER.indexOf(a.arch) - ARCH_ORDER.indexOf(b.arch),
+  let assets;
+  if (latestRelease) {
+    assets = (latestRelease.assets || [])
+      .map((asset) => ({
+        arch: archOf(asset.name),
+        name: asset.name,
+        size: asset.size,
+        downloads: asset.download_count,
+        url: asset.browser_download_url,
+      }))
+      .sort(
+        (a, b) => ARCH_ORDER.indexOf(a.arch) - ARCH_ORDER.indexOf(b.arch),
+      );
+  } else if (previous && previous.latest.versionName === current.versionName) {
+    assets = previous.latest.assets;
+  } else {
+    console.warn(
+      'GitHub API unavailable; rebuilding asset links from the naming scheme.',
     );
+    assets = assetsFromNamingScheme(current.versionName);
+  }
 
   let totalDownloads = 0;
-  for (const release of releases) {
-    for (const asset of release.assets || []) {
-      totalDownloads += asset.download_count || 0;
+  if (releases) {
+    for (const release of releases) {
+      for (const asset of release.assets || []) {
+        totalDownloads += asset.download_count || 0;
+      }
     }
   }
 
@@ -106,76 +180,89 @@ async function main() {
     generatedAt: new Date().toISOString(),
     source: 'https://github.com/' + REPO,
     stats: {
-      stars: repo.stargazers_count,
-      forks: repo.forks_count,
-      contributors: 0, // filled in below
-      releases: releases.length,
-      totalDownloads,
+      stars: repo ? repo.stargazers_count : previous?.stats.stars ?? 0,
+      forks: repo ? repo.forks_count : previous?.stats.forks ?? 0,
+      contributors: previous?.stats.contributors ?? 0,
+      releases: releases ? releases.length : previous?.stats.releases ?? 0,
+      totalDownloads: releases
+        ? totalDownloads
+        : previous?.stats.totalDownloads ?? 0,
     },
     latest: {
       tag: current.versionName,
       versionName: current.versionName,
       versionCode: current.versionCode,
       date: current.date,
-      publishedAt: latestRelease.published_at,
-      releaseUrl: latestRelease.html_url,
+      publishedAt: latestRelease
+        ? latestRelease.published_at
+        : String(current.date || '').replace(/\./g, '-'),
+      releaseUrl: latestRelease
+        ? latestRelease.html_url
+        : RELEASES + '/tag/' + current.versionName,
       netdiskUrl: current.netdiskUrl || '',
       changelog: {en: changelogFor('en'), zh: changelogFor('zh_CN')},
       assets,
     },
     recent: releases
-      .filter((release) => release.tag_name !== current.versionName)
-      .slice(0, 6)
-      .map((release) => ({
-        tag: release.tag_name,
-        publishedAt: release.published_at,
-        url: release.html_url,
-      })),
+      ? releases
+          .filter((release) => release.tag_name !== current.versionName)
+          .slice(0, 6)
+          .map((release) => ({
+            tag: release.tag_name,
+            publishedAt: release.published_at,
+            url: release.html_url,
+          }))
+      : previous?.recent ?? [],
   };
 
   console.log('Fetching contributors...');
   const contributors = (
-    await getJson(API + '/contributors?per_page=100')
-  ).filter(
+    await getJsonOrNull(API + '/contributors?per_page=100')
+  )?.filter(
     (person) => person.type !== 'Bot' && !person.login.endsWith('[bot]'),
   );
 
-  const avatarDir = path.join(ROOT, 'static', 'img', 'contributors');
-  fs.mkdirSync(avatarDir, {recursive: true});
-  for (const person of contributors) {
-    const file = path.join(avatarDir, person.login + '.png');
-    if (fs.existsSync(file)) {
-      continue;
+  if (contributors) {
+    const avatarDir = path.join(ROOT, 'static', 'img', 'contributors');
+    fs.mkdirSync(avatarDir, {recursive: true});
+    for (const person of contributors) {
+      const file = path.join(avatarDir, person.login + '.png');
+      if (fs.existsSync(file)) {
+        continue;
+      }
+      const response = await fetch(person.avatar_url + '&s=96', {
+        headers: HEADERS,
+      });
+      if (response.ok) {
+        fs.writeFileSync(file, Buffer.from(await response.arrayBuffer()));
+      }
     }
-    const response = await fetch(person.avatar_url + '&s=96', {
-      headers: HEADERS,
-    });
-    if (response.ok) {
-      fs.writeFileSync(file, Buffer.from(await response.arrayBuffer()));
-    }
+
+    releasesData.stats.contributors = contributors.length;
+
+    fs.writeFileSync(
+      path.join(ROOT, 'src', 'data', 'contributors.json'),
+      JSON.stringify(
+        contributors.map((person) => ({
+          login: person.login,
+          contributions: person.contributions,
+          avatar: '/img/contributors/' + person.login + '.png',
+          url: person.html_url,
+        })),
+        null,
+        2,
+      ) + '\n',
+    );
   }
-
-  releasesData.stats.contributors = contributors.length;
-
-  const contributorsData = contributors.map((person) => ({
-    login: person.login,
-    contributions: person.contributions,
-    avatar: '/img/contributors/' + person.login + '.png',
-    url: person.html_url,
-  }));
 
   fs.writeFileSync(
     path.join(ROOT, 'src', 'data', 'releases.json'),
     JSON.stringify(releasesData, null, 2) + '\n',
   );
-  fs.writeFileSync(
-    path.join(ROOT, 'src', 'data', 'contributors.json'),
-    JSON.stringify(contributorsData, null, 2) + '\n',
-  );
 
   console.log(
     'Done. Latest release: ' + releasesData.latest.versionName +
-      ', ' + contributors.length + ' contributors.',
+      ', ' + releasesData.stats.contributors + ' contributors.',
   );
 }
 

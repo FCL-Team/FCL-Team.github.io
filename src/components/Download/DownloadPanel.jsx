@@ -4,7 +4,6 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {Icon, BrandGithub} from '@site/src/components/Icons';
 import Dropdown from '@site/src/components/Download/Dropdown';
 import {formatBytes, formatDate} from '@site/src/utils/format';
-import releases from '@site/src/data/releases.json';
 import {motion} from 'motion/react';
 import Reveal from '@site/src/components/motion/Reveal';
 import {LINKS} from '@site/src/constants';
@@ -111,9 +110,8 @@ function detectDevice() {
   return 'arm64';
 }
 
-export default function DownloadPanel() {
+export default function DownloadPanel({latest}) {
   const {i18n} = useDocusaurusContext();
-  const {latest} = releases;
   const [deviceId, setDeviceId] = useState('all');
   const [userChangedDevice, setUserChangedDevice] = useState(false);
   const [autoDetected, setAutoDetected] = useState(false);
@@ -137,6 +135,8 @@ export default function DownloadPanel() {
     ? latest.assets.filter((asset) => asset.arch === currentDevice.arch)
     : latest.assets;
   const totalDownloads = latest.assets.reduce((sum, asset) => sum + (asset.downloads || 0), 0);
+  // Assets rebuilt from version_map.json carry no size or download counts.
+  const showStats = latest.assets.some((asset) => asset.downloads != null);
   const isNetdisk = sourceId === 'netdisk' && Boolean(latest.netdiskUrl);
 
   const deviceOptions = useMemo(
@@ -158,11 +158,15 @@ export default function DownloadPanel() {
               发布于
             </Translate>{' '}
             {formatDate(latest.publishedAt, i18n.currentLocale)}
-            {' · '}
-            {totalDownloads.toLocaleString()}{' '}
-            <Translate id="download.assets.downloads" description="Download count suffix">
-              次下载
-            </Translate>
+            {showStats ? (
+              <>
+                {' · '}
+                {totalDownloads.toLocaleString()}{' '}
+                <Translate id="download.assets.downloads" description="Download count suffix">
+                  次下载
+                </Translate>
+              </>
+            ) : null}
           </div>
         </div>
       </div>
@@ -303,13 +307,17 @@ export default function DownloadPanel() {
               <div className="fcl-asset__main">
                 <div className="fcl-asset__name">{asset.name}</div>
                 <div className="fcl-asset__meta">
-                  <span>{formatBytes(asset.size)}</span>
-                  <span>
-                    {(asset.downloads || 0).toLocaleString()}{' '}
-                    <Translate id="download.assets.downloads" description="Download count suffix">
-                      次下载
-                    </Translate>
-                  </span>
+                  {showStats ? (
+                    <>
+                      <span>{formatBytes(asset.size)}</span>
+                      <span>
+                        {asset.downloads.toLocaleString()}{' '}
+                        <Translate id="download.assets.downloads" description="Download count suffix">
+                          次下载
+                        </Translate>
+                      </span>
+                    </>
+                  ) : null}
                 </div>
               </div>
               <a

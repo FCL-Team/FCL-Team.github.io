@@ -4,12 +4,10 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {Icon} from '@site/src/components/Icons';
 import Changelog from '@site/src/components/Download/Changelog';
 import {formatDate} from '@site/src/utils/format';
-import releases from '@site/src/data/releases.json';
 import Reveal from '@site/src/components/motion/Reveal';
 
-export default function ReleaseNotes({changelog}) {
+export default function ReleaseNotes({latest, changelog}) {
   const {i18n} = useDocusaurusContext();
-  const {latest} = releases;
 
   return (
     <Reveal as="aside" className="fcl-panel fcl-notes" delay={0.12}>

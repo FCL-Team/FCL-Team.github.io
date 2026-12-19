@@ -1,64 +1,79 @@
 {
-  "generatedAt": "2026-12-05T15:17:48.306Z",
+  "generatedAt": "2026-12-19T05:04:45.294Z",
   "source": "https://github.com/FCL-Team/FoldCraftLauncher",
   "stats": {
-    "stars": 5320,
-    "forks": 407,
-    "contributors": 33,
-    "releases": 201,
-    "totalDownloads": 9775384
+    "stars": 5413,
+    "forks": 410,
+    "contributors": 34,
+    "releases": 204,
+    "totalDownloads": 9939460
   },
   "latest": {
-    "tag": "1.3.5.0",
-    "versionName": "1.3.5.0",
-    "versionCode": 1350,
-    "date": "2026.12.02",
-    "publishedAt": "2026-12-02T03:21:14Z",
-    "releaseUrl": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.5.0",
-    "netdiskUrl": "https://pan.quark.cn/s/86531154be33",
+    "tag": "1.3.5.3",
+    "versionName": "1.3.5.3",
+    "versionCode": 1353,
+    "date": "2026.12.17",
+    "publishedAt": "2026-12-17T05:11:12Z",
+    "releaseUrl": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.5.3",
+    "netdiskUrl": "https://pan.quark.cn/s/a8e77f2dec9f",
     "changelog": {
-      "en": "(Translated from Chinese by AI)\n1. Added a new UI Scale option in launcher settings with six levels (75% / 100% / 125% / 150% / 175% / 200%); it overrides densityDpi to scale the launcher and in-game UI proportionally, applies immediately after switching, and leaves the display untouched at the default 100% (#2041)\n2. Optimized control layout loading and startup scanning: the new LayoutMetadataScanner scans layout files byte by byte and skips key data, so startup and list loading no longer get slower as layouts grow more complex (#2031)\n3. Optimized layout editing to save explicitly on demand, so loading or editing one layout no longer parses every other layout in the list and writes them all back to disk (#2031)\n4. Fixed opening launcher dialogs such as quick input or send key triggering the in-game pause: SDL focus now follows the activity's foreground state instead of window focus, so a dialog briefly stealing focus no longer forwards a focus loss (#2051)\n5. Fixed screenshots being stretched and cropped on the controller download page: each list item now uses an aspect-preserving layout, and Glide decoding is capped at 1280 with explicit downsampling (#2044)",
-      "zh": "(若启动器内下载缓慢请使用网盘下载,64位的请下载arm64，不知道该下哪个的请下载all）\n1.新增：启动器设置新增「UI 缩放」，提供 75% / 100% / 125% / 150% / 175% / 200% 六档，按档位覆盖 densityDpi 等比缩放启动器与游戏内界面，切换后立即生效，默认 100% 保持系统原生显示 (#2041)\n2.优化：控制布局加载与启动扫描速度，新增 LayoutMetadataScanner 按字节扫描布局文件并跳过按键数据，启动与列表加载不再随布局复杂程度变慢 (#2031)\n3.优化：布局编辑改为显式按需保存，加载或编辑任意布局不再把列表内其余布局完整解析后写盘 (#2031)\n4.修复：打开快捷输入、发送键值等启动器弹窗会触发游戏暂停的问题，SDL 焦点改为跟随活动前后台状态，弹窗短暂抢焦点不再转发失焦 (#2051)\n5.修复：控件下载页截图被拉伸裁剪的问题，截图列表条目改用自适应宽高的布局，Glide 解码尺寸封顶 1280 并显式降采样 (#2044)"
+      "en": "(Translated from Chinese by AI)\n1. Updated the built-in JRE 25 to 25.0.6, fixing the missing JLI Holder method (#2063 #2090)\n2. Fixed the crash page going black or crashing on long logs: logs are scanned in a streaming way into a line index and read on demand, shown line by line in a virtualized list with a draggable scrollbar, and the Fabric error block and hs_err path are extracted during the scan (#2109)\n3. Fixed MioLibPatcher-related crashes: added a MessageBuffer patch that makes msgpack fall back to the Unsafe implementation to fix MTR 4.0.5 crashes (#2094), and moved the oshi 7.x libc stub methods into the target class itself to fix initialization failing with a missing class (#2102 #2103)\n4. Fixed the unchecked checkbox on selected mod list rows being invisible because it shared the row background color; the selected row now uses a dark outline and the colors are correct in dark themes (#2108)",
+      "zh": "(若启动器内下载缓慢请使用网盘下载,64位的请下载arm64，不知道该下哪个的请下载all）\n1.更新内置 JRE 25 至 25.0.6，修复 JLI Holder 方法缺失 (#2063 #2090)\n2.修复崩溃页打开长日志时黑屏闪退：日志改为流式扫描建立行索引并按需读取，用虚拟化列表逐行展示并附可拖动滚动条，Fabric 报错区块与 hs_err 路径在扫描时同步提取 (#2109)\n3.修复 MioLibPatcher 相关崩溃：为 msgpack 增加 MessageBuffer 补丁并回退 Unsafe 实现，修复 MTR 4.0.5 崩溃 (#2094)；将 oshi 7.x 的 libc 桩方法改为注入目标类本身，修复缺失类导致的初始化失败 (#2102 #2103)\n4.修复模组列表选中行的未勾选复选框与行背景同色不可见：选中行改用暗色描边，并修正暗色主题下的取色 (#2108)"
     },
     "assets": [
       {
         "arch": "arm64-v8a",
-        "name": "FCL-release-1.3.5.0-arm64-v8a.apk",
-        "size": 167178700,
-        "downloads": 28335,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.0/FCL-release-1.3.5.0-arm64-v8a.apk"
+        "name": "FCL-release-1.3.5.3-arm64-v8a.apk",
+        "size": 167222552,
+        "downloads": 18259,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.3/FCL-release-1.3.5.3-arm64-v8a.apk"
       },
       {
         "arch": "all",
-        "name": "FCL-release-1.3.5.0-all.apk",
-        "size": 315094214,
-        "downloads": 7104,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.0/FCL-release-1.3.5.0-all.apk"
+        "name": "FCL-release-1.3.5.3-all.apk",
+        "size": 315206354,
+        "downloads": 3022,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.3/FCL-release-1.3.5.3-all.apk"
       },
       {
         "arch": "armeabi-v7a",
-        "name": "FCL-release-1.3.5.0-armeabi-v7a.apk",
-        "size": 160270058,
-        "downloads": 442,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.0/FCL-release-1.3.5.0-armeabi-v7a.apk"
+        "name": "FCL-release-1.3.5.3-armeabi-v7a.apk",
+        "size": 160328662,
+        "downloads": 330,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.3/FCL-release-1.3.5.3-armeabi-v7a.apk"
       },
       {
         "arch": "x86_64",
-        "name": "FCL-release-1.3.5.0-x86_64.apk",
-        "size": 172078946,
-        "downloads": 310,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.0/FCL-release-1.3.5.0-x86_64.apk"
+        "name": "FCL-release-1.3.5.3-x86_64.apk",
+        "size": 172150030,
+        "downloads": 286,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.3/FCL-release-1.3.5.3-x86_64.apk"
       },
       {
         "arch": "x86",
-        "name": "FCL-release-1.3.5.0-x86.apk",
-        "size": 162226395,
-        "downloads": 169,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.0/FCL-release-1.3.5.0-x86.apk"
+        "name": "FCL-release-1.3.5.3-x86.apk",
+        "size": 162258207,
+        "downloads": 106,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.3/FCL-release-1.3.5.3-x86.apk"
       }
     ]
   },
   "recent": [
+    {
+      "tag": "1.3.5.2",
+      "publishedAt": "2026-12-12T02:02:57Z",
+      "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.5.2"
+    },
+    {
+      "tag": "1.3.5.1",
+      "publishedAt": "2026-12-07T02:24:41Z",
+      "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.5.1"
+    },
+    {
+      "tag": "1.3.5.0",
+      "publishedAt": "2026-12-02T03:21:14Z",
+      "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.5.0"
+    },
     {
       "tag": "1.3.4.9",
       "publishedAt": "2026-11-27T04:00:40Z",
@@ -73,21 +88,6 @@
       "tag": "1.3.4.7",
       "publishedAt": "2026-11-17T02:24:29Z",
       "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.4.7"
-    },
-    {
-      "tag": "1.3.4.6",
-      "publishedAt": "2026-11-12T03:05:35Z",
-      "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.4.6"
-    },
-    {
-      "tag": "1.3.4.5",
-      "publishedAt": "2026-11-07T02:00:02Z",
-      "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.4.5"
-    },
-    {
-      "tag": "1.3.4.4",
-      "publishedAt": "2026-11-02T02:38:15Z",
-      "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.4.4"
     }
   ]
 }

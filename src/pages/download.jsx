@@ -9,12 +9,12 @@ import ReleaseNotes from '@site/src/components/Download/ReleaseNotes';
 import ReleaseHistory from '@site/src/components/Download/ReleaseHistory';
 import {Icon} from '@site/src/components/Icons';
 import Reveal from '@site/src/components/motion/Reveal';
-import releases from '@site/src/data/releases.json';
 import {LINKS} from '@site/src/constants';
+import {useLatestRelease} from '@site/src/utils/latestRelease';
 
 export default function Download() {
   const {i18n} = useDocusaurusContext();
-  const {latest} = releases;
+  const latest = useLatestRelease();
   const changelog = i18n.currentLocale === 'zh-Hans' ? latest.changelog.zh : latest.changelog.en;
 
   return (
@@ -43,8 +43,8 @@ export default function Download() {
       <section className="fcl-section" style={{paddingTop: 0}}>
         <div className="fcl-container">
           <div className="fcl-download">
-            <DownloadPanel />
-            <ReleaseNotes changelog={changelog} />
+            <DownloadPanel latest={latest} />
+            <ReleaseNotes latest={latest} changelog={changelog} />
           </div>
         </div>
       </section>
