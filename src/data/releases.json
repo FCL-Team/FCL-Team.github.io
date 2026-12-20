@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-19T05:04:45.294Z",
+  "generatedAt": "2026-12-20T09:50:12.249Z",
   "source": "https://github.com/FCL-Team/FoldCraftLauncher",
   "stats": {
-    "stars": 5413,
-    "forks": 410,
+    "stars": 5422,
+    "forks": 415,
     "contributors": 34,
     "releases": 204,
-    "totalDownloads": 9939460
+    "totalDownloads": 9960614
   },
   "latest": {
     "tag": "1.3.5.3",
@@ -25,35 +25,35 @@
         "arch": "arm64-v8a",
         "name": "FCL-release-1.3.5.3-arm64-v8a.apk",
         "size": 167222552,
-        "downloads": 18259,
+        "downloads": 32535,
         "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.3/FCL-release-1.3.5.3-arm64-v8a.apk"
       },
       {
         "arch": "all",
         "name": "FCL-release-1.3.5.3-all.apk",
         "size": 315206354,
-        "downloads": 3022,
+        "downloads": 6048,
         "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.3/FCL-release-1.3.5.3-all.apk"
       },
       {
         "arch": "armeabi-v7a",
         "name": "FCL-release-1.3.5.3-armeabi-v7a.apk",
         "size": 160328662,
-        "downloads": 330,
+        "downloads": 595,
         "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.3/FCL-release-1.3.5.3-armeabi-v7a.apk"
       },
       {
         "arch": "x86_64",
         "name": "FCL-release-1.3.5.3-x86_64.apk",
         "size": 172150030,
-        "downloads": 286,
+        "downloads": 561,
         "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.3/FCL-release-1.3.5.3-x86_64.apk"
       },
       {
         "arch": "x86",
         "name": "FCL-release-1.3.5.3-x86.apk",
         "size": 162258207,
-        "downloads": 106,
+        "downloads": 216,
         "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.3/FCL-release-1.3.5.3-x86.apk"
       }
     ]
