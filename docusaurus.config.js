@@ -41,6 +41,11 @@ const config = {
   deploymentBranch: 'gh-pages',
   trailingSlash: false,
 
+  // Shown at the bottom of every docs page.
+  customFields: {
+    buildTime: new Date().toISOString(),
+  },
+
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'warn',
   onDuplicateRoutes: 'warn',

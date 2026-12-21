@@ -1,4 +1,12 @@
 {
+  "docs.build.lastBuilt": {
+    "message": "Last built",
+    "description": "Docs footer build time label"
+  },
+  "docs.build.contributors": {
+    "message": "Page contributors",
+    "description": "Docs footer contributors label"
+  },
   "about.foundation.visit": {
     "message": "Visit project",
     "description": "Foundation card action"

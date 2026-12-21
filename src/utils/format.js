@@ -35,3 +35,19 @@ export function formatDate(iso, locale) {
     return iso.slice(0, 10);
   }
 }
+
+export function formatDateTime(iso, locale) {
+  try {
+    return new Intl.DateTimeFormat(locale === 'zh-Hans' ? 'zh-CN' : 'en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'UTC',
+      timeZoneName: 'short',
+    }).format(new Date(iso));
+  } catch (e) {
+    return iso;
+  }
+}

@@ -1348,6 +1348,19 @@ body {
   height: 100%;
 }
 
+/* Build time and contributors at the bottom of every docs page. */
+.fcl-doc-build {
+  margin-top: 2.5rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--fcl-border);
+}
+
+.fcl-doc-build__meta {
+  margin: 0 0 0.7rem;
+  color: var(--fcl-text-muted);
+  font-size: 0.82rem;
+}
+
 .fcl-credit-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -9,6 +9,7 @@
  *
  *   src/data/releases.json
  *   src/data/contributors.json
+ *   src/data/docContributors.json   (authors of each docs page)
  *   static/img/contributors/*.png   (only missing avatars)
  *
  * version_map.json is read from the Gitee mirror first — the same source the
@@ -24,15 +25,21 @@ import {fileURLToPath} from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = 'FCL-Team/FoldCraftLauncher';
 const API = 'https://api.github.com/repos/' + REPO;
+const SITE_REPO = 'FCL-Team/FCL-Team.github.io';
+const SITE_API = 'https://api.github.com/repos/' + SITE_REPO;
 const RAW = 'https://raw.githubusercontent.com/' + REPO + '/main';
 const RELEASES = 'https://github.com/' + REPO + '/releases';
 const VERSION_MAP_SOURCES = [
   'https://gitee.com/fcl-team/FCL-Repo/raw/main/res/version_map.json',
   RAW + '/version_map.json',
 ];
+const DOC_DIRS = ['docs', 'i18n/en/docusaurus-plugin-content-docs/current'];
 const HEADERS = {
   'User-Agent': 'fcl-website-sync',
   Accept: 'application/vnd.github+json',
+  ...(process.env.GITHUB_TOKEN
+    ? {Authorization: 'Bearer ' + process.env.GITHUB_TOKEN}
+    : {}),
 };
 
 const ARCH_ORDER = ['arm64-v8a', 'all', 'armeabi-v7a', 'x86_64', 'x86'];
@@ -122,6 +129,72 @@ function assetsFromNamingScheme(versionName) {
       url: RELEASES + '/download/' + versionName + '/' + name,
     };
   });
+}
+
+function listDocFiles(dir, files = []) {
+  const absolute = path.join(ROOT, dir);
+  if (!fs.existsSync(absolute)) {
+    return files;
+  }
+  for (const entry of fs.readdirSync(absolute, {withFileTypes: true})) {
+    const relative = dir + '/' + entry.name;
+    if (entry.isDirectory()) {
+      listDocFiles(relative, files);
+    } else if (/\.mdx?$/.test(entry.name)) {
+      files.push(relative);
+    }
+  }
+  return files;
+}
+
+async function saveAvatars(people) {
+  const avatarDir = path.join(ROOT, 'static', 'img', 'contributors');
+  fs.mkdirSync(avatarDir, {recursive: true});
+  for (const person of people) {
+    const file = path.join(avatarDir, person.login + '.png');
+    if (!person.avatar_url || fs.existsSync(file)) {
+      continue;
+    }
+    const response = await fetch(person.avatar_url + '&s=96', {
+      headers: HEADERS,
+    });
+    if (response.ok) {
+      fs.writeFileSync(file, Buffer.from(await response.arrayBuffer()));
+    }
+  }
+}
+
+async function fetchDocContributors(previous) {
+  const result = {};
+  for (const file of DOC_DIRS.flatMap((dir) => listDocFiles(dir))) {
+    const commits = await getJsonOrNull(
+      SITE_API + '/commits?path=' + file + '&per_page=100',
+    );
+    if (!commits) {
+      if (previous[file]) {
+        result[file] = previous[file];
+      }
+      continue;
+    }
+
+    const seen = new Set();
+    const people = [];
+    for (const commit of commits) {
+      const author = commit.author;
+      if (
+        !author ||
+        author.type === 'Bot' ||
+        author.login.endsWith('[bot]') ||
+        seen.has(author.login)
+      ) {
+        continue;
+      }
+      seen.add(author.login);
+      people.push(author);
+    }
+    result[file] = people;
+  }
+  return result;
 }
 
 async function main() {
@@ -223,20 +296,7 @@ async function main() {
   );
 
   if (contributors) {
-    const avatarDir = path.join(ROOT, 'static', 'img', 'contributors');
-    fs.mkdirSync(avatarDir, {recursive: true});
-    for (const person of contributors) {
-      const file = path.join(avatarDir, person.login + '.png');
-      if (fs.existsSync(file)) {
-        continue;
-      }
-      const response = await fetch(person.avatar_url + '&s=96', {
-        headers: HEADERS,
-      });
-      if (response.ok) {
-        fs.writeFileSync(file, Buffer.from(await response.arrayBuffer()));
-      }
-    }
+    await saveAvatars(contributors);
 
     releasesData.stats.contributors = contributors.length;
 
@@ -254,6 +314,30 @@ async function main() {
       ) + '\n',
     );
   }
+
+  console.log('Fetching docs authors...');
+  const docAuthors = await fetchDocContributors(
+    readJson('src/data/docContributors.json') ?? {},
+  );
+  const docAuthorsList = Object.values(docAuthors).flat();
+  await saveAvatars(docAuthorsList);
+  fs.writeFileSync(
+    path.join(ROOT, 'src', 'data', 'docContributors.json'),
+    JSON.stringify(
+      Object.fromEntries(
+        Object.entries(docAuthors).map(([file, people]) => [
+          file,
+          people.map((person) => ({
+            login: person.login,
+            avatar: '/img/contributors/' + person.login + '.png',
+            url: person.html_url,
+          })),
+        ]),
+      ),
+      null,
+      2,
+    ) + '\n',
+  );
 
   fs.writeFileSync(
     path.join(ROOT, 'src', 'data', 'releases.json'),

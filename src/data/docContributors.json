@@ -1,0 +1,72 @@
+{
+  "docs/account.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "docs/building.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "docs/contributing.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "docs/controller-upload.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "docs/intro.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "i18n/en/docusaurus-plugin-content-docs/current/account.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "i18n/en/docusaurus-plugin-content-docs/current/building.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "i18n/en/docusaurus-plugin-content-docs/current/contributing.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "i18n/en/docusaurus-plugin-content-docs/current/controller-upload.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "i18n/en/docusaurus-plugin-content-docs/current/intro.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ]
+}
