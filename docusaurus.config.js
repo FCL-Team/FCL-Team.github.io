@@ -51,6 +51,7 @@ const config = {
   onDuplicateRoutes: 'warn',
 
   markdown: {
+    mermaid: true,
     hooks: {
       onBrokenMarkdownLinks: 'warn',
       onBrokenMarkdownImages: 'warn',
@@ -75,6 +76,7 @@ const config = {
   },
 
   themes: [
+    '@docusaurus/theme-mermaid',
     [
       localSearch,
       {
