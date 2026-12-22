@@ -14,5 +14,21 @@
   "sidebar.docs.category.development": {
     "message": "Development",
     "description": "The label for category '开发' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.developer-docs": {
+    "message": "Developer documentation",
+    "description": "The label for category '开发者文档' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.dev-core-modules": {
+    "message": "Core module design",
+    "description": "The label for category '核心模块技术设计' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.dev-data-integration": {
+    "message": "Data storage and external integrations",
+    "description": "The label for category '数据存储与外部系统集成' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.dev-build-release": {
+    "message": "Build, testing and release",
+    "description": "The label for category '构建、测试与发布' in sidebar 'docs'"
   }
 }
