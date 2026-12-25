@@ -25,6 +25,8 @@ GitHub 仓库是公开仓库，`git-sync` 直接匿名拉取即可，不需要 G
 
 `sync-data.yml` 每天自动提交 release data 时也会经此链路同步到 CNB。
 
+CNB `main` 收到同步后的 push 时，会通过 `cnbcool/webhook` 插件调用 EdgeOne Makers 的固定 Webhook 地址，触发 `fcl.miawa.cn` 的构建部署。
+
 ## 手动触发
 
 ```bash
