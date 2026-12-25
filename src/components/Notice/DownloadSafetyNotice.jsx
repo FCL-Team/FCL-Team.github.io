@@ -93,7 +93,7 @@ export default function DownloadSafetyNotice() {
             <Translate
               id="notice.safety.official"
               description="Official channel, one plain sentence">
-              官方：fcl-team.github.io，本仓库构建的 GitHub Pages 站点，下载页直连 GitHub Release。
+              官方：fcl.miawa.cn（GitHub Pages：fcl-team.github.io），本仓库构建的站点，下载页直连 GitHub Release。
             </Translate>
           </p>
 

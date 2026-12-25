@@ -1079,7 +1079,7 @@
     "description": "Download safety notice introduction"
   },
   "notice.safety.official": {
-    "message": "Official: fcl-team.github.io, the GitHub Pages site built from this repository; its download page links straight to GitHub Releases.",
+    "message": "Official: fcl.miawa.cn (GitHub Pages: fcl-team.github.io), the site built from this repository; its download page links straight to GitHub Releases.",
     "description": "Official channel, one plain sentence"
   },
   "notice.safety.community": {

@@ -108,8 +108,10 @@ sidebars.js                Documentation sidebar
 
 ## Deployment
 
-The site is deployed to GitHub Pages by `.github/workflows/deploy.yml`
-using the official Pages actions.
+The canonical production URL is `https://fcl.miawa.cn/` (configured as `url` in
+`docusaurus.config.js`). The site is deployed to GitHub Pages by
+`.github/workflows/deploy.yml` using the official Pages actions, so
+`https://fcl-team.github.io/` remains available as the GitHub Pages address.
 
 1. Go to **Settings → Pages** in the repository.
 2. Set **Build and deployment → Source** to **GitHub Actions**.

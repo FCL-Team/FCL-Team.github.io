@@ -33,7 +33,7 @@ const config = {
   ],
 
   // Production URL. If you fork this site, change url/baseUrl accordingly.
-  url: 'https://fcl-team.github.io',
+  url: 'https://fcl.miawa.cn',
   baseUrl: '/',
 
   organizationName: 'FCL-Team',

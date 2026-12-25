@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fcl-team.github.io/sitemap.xml
-Sitemap: https://fcl-team.github.io/en/sitemap.xml
+Sitemap: https://fcl.miawa.cn/sitemap.xml
+Sitemap: https://fcl.miawa.cn/en/sitemap.xml
