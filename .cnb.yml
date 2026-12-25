@@ -1,0 +1,17 @@
+# GitHub main -> CNB main sync.
+# GitHub repo: https://github.com/FCL-Team/FCL-Team.github.io
+# Trigger: GitHub push (main) -> GitHub Actions -> CNB OpenAPI StartBuild
+#          (event=api_trigger_sync_from_github).
+# The GitHub repo is public, so pulling it needs no GitHub credentials.
+$:
+  api_trigger_sync_from_github:
+    - name: sync-from-github
+      stages:
+        - name: sync main from github
+          image: tencentcom/git-sync
+          settings:
+            target_url: https://github.com/FCL-Team/FCL-Team.github.io.git
+            auth_type: https
+            branch: main
+            sync_mode: pull
+            force: true
