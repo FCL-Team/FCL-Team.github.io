@@ -1,0 +1,23 @@
+name: Trigger CNB sync
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger CNB pipeline
+        env:
+          CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+        run: |
+          if [ -z "$CNB_TOKEN" ]; then
+            echo "CNB_TOKEN secret is not configured" >&2
+            exit 1
+          fi
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $CNB_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{"event":"api_trigger_sync_from_github","branch":"main"}' \
+            "https://api.cnb.cool/leemwood/FCLWebsite/-/build/start"
