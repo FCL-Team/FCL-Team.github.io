@@ -27,6 +27,13 @@
       "url": "https://github.com/leemwood"
     }
   ],
+  "docs/controls.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
   "docs/dev/architecture.md": [
     {
       "login": "leemwood",
@@ -209,7 +216,84 @@
       "url": "https://github.com/leemwood"
     }
   ],
+  "docs/download-game.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "docs/input.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "docs/installation.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
   "docs/intro.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "docs/launcher-settings.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "docs/modpacks.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "docs/mods.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "docs/multiplayer.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "docs/renderers.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "docs/resource-packs.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "docs/troubleshooting.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "docs/version-settings.md": [
     {
       "login": "leemwood",
       "avatar": "/img/contributors/leemwood.png",
@@ -238,6 +322,13 @@
     }
   ],
   "i18n/en/docusaurus-plugin-content-docs/current/controller-upload.md": [
+    {
+      "login": "leemwood",
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
+    }
+  ],
+  "i18n/en/docusaurus-plugin-content-docs/current/controls.md": [
     {
       "login": "leemwood",
       "avatar": "/img/contributors/leemwood.png",
@@ -282,99 +373,85 @@
   "i18n/en/docusaurus-plugin-content-docs/current/dev/core-modules/activity-settings.md": [
     {
       "login": "leemwood",
-      "avatar": "/img/contributors/leemwood.png",
-      "url": "https://github.com/leemwood"
+      "avatar": "/img/contributors/leemwood.png"
     }
   ],
   "i18n/en/docusaurus-plugin-content-docs/current/dev/core-modules/auth-download.md": [
     {
       "login": "leemwood",
-      "avatar": "/img/contributors/leemwood.png",
-      "url": "https://github.com/leemwood"
+      "avatar": "/img/contributors/leemwood.png"
     }
   ],
   "i18n/en/docusaurus-plugin-content-docs/current/dev/core-modules/com-mio.md": [
     {
       "login": "leemwood",
-      "avatar": "/img/contributors/leemwood.png",
-      "url": "https://github.com/leemwood"
+      "avatar": "/img/contributors/leemwood.png"
     }
   ],
   "i18n/en/docusaurus-plugin-content-docs/current/dev/core-modules/control-interaction.md": [
     {
       "login": "leemwood",
-      "avatar": "/img/contributors/leemwood.png",
-      "url": "https://github.com/leemwood"
+      "avatar": "/img/contributors/leemwood.png"
     }
   ],
   "i18n/en/docusaurus-plugin-content-docs/current/dev/core-modules/fclibrary.md": [
     {
       "login": "leemwood",
-      "avatar": "/img/contributors/leemwood.png",
-      "url": "https://github.com/leemwood"
+      "avatar": "/img/contributors/leemwood.png"
     }
   ],
   "i18n/en/docusaurus-plugin-content-docs/current/dev/core-modules/game-version.md": [
     {
       "login": "leemwood",
-      "avatar": "/img/contributors/leemwood.png",
-      "url": "https://github.com/leemwood"
+      "avatar": "/img/contributors/leemwood.png"
     }
   ],
   "i18n/en/docusaurus-plugin-content-docs/current/dev/core-modules/index.md": [
     {
       "login": "leemwood",
-      "avatar": "/img/contributors/leemwood.png",
-      "url": "https://github.com/leemwood"
+      "avatar": "/img/contributors/leemwood.png"
     }
   ],
   "i18n/en/docusaurus-plugin-content-docs/current/dev/core-modules/launch-jvm-lifecycle.md": [
     {
       "login": "leemwood",
-      "avatar": "/img/contributors/leemwood.png",
-      "url": "https://github.com/leemwood"
+      "avatar": "/img/contributors/leemwood.png"
     }
   ],
   "i18n/en/docusaurus-plugin-content-docs/current/dev/core-modules/launch-orchestration.md": [
     {
       "login": "leemwood",
-      "avatar": "/img/contributors/leemwood.png",
-      "url": "https://github.com/leemwood"
+      "avatar": "/img/contributors/leemwood.png"
     }
   ],
   "i18n/en/docusaurus-plugin-content-docs/current/dev/core-modules/mod-modpack.md": [
     {
       "login": "leemwood",
-      "avatar": "/img/contributors/leemwood.png",
-      "url": "https://github.com/leemwood"
+      "avatar": "/img/contributors/leemwood.png"
     }
   ],
   "i18n/en/docusaurus-plugin-content-docs/current/dev/core-modules/task-event.md": [
     {
       "login": "leemwood",
-      "avatar": "/img/contributors/leemwood.png",
-      "url": "https://github.com/leemwood"
+      "avatar": "/img/contributors/leemwood.png"
     }
   ],
   "i18n/en/docusaurus-plugin-content-docs/current/dev/core-modules/ui-layer.md": [
     {
       "login": "leemwood",
-      "avatar": "/img/contributors/leemwood.png",
-      "url": "https://github.com/leemwood"
+      "avatar": "/img/contributors/leemwood.png"
     }
   ],
   "i18n/en/docusaurus-plugin-content-docs/current/dev/data-integration/data-storage.md": [
     {
       "login": "leemwood",
-      "avatar": "/img/contributors/leemwood.png",
-      "url": "https://github.com/leemwood"
+      "avatar": "/img/contributors/leemwood.png"
     }
   ],
   "i18n/en/docusaurus-plugin-content-docs/current/dev/data-integration/external-systems.md": [
     {
       "login": "leemwood",
-      "avatar": "/img/contributors/leemwood.png",
-      "url": "https://github.com/leemwood"
+      "avatar": "/img/contributors/leemwood.png"
     }
   ],
   "i18n/en/docusaurus-plugin-content-docs/current/intro.md": [
