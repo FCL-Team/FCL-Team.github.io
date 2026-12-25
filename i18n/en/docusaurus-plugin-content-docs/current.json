@@ -3,6 +3,30 @@
     "message": "Next",
     "description": "The label for version current"
   },
+  "sidebar.docs.category.guide": {
+    "message": "User guide",
+    "description": "The label for category '使用指南' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.guide-start": {
+    "message": "Getting started",
+    "description": "The label for category '开始使用' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.guide-content": {
+    "message": "Versions and content",
+    "description": "The label for category '版本与内容' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.guide-controls": {
+    "message": "Controls",
+    "description": "The label for category '操控' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.guide-graphics-online": {
+    "message": "Graphics and multiplayer",
+    "description": "The label for category '画面与联机' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.guide-settings": {
+    "message": "Settings and troubleshooting",
+    "description": "The label for category '设置与排错' in sidebar 'docs'"
+  },
   "sidebar.docs.category.account": {
     "message": "Account",
     "description": "The label for category '账户' in sidebar 'docs'"

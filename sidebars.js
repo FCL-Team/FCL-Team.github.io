@@ -11,6 +11,66 @@ const sidebars = {
     {type: 'doc', id: 'intro', key: 'intro'},
     {
       type: 'category',
+      key: 'guide',
+      label: '使用指南',
+      collapsed: false,
+      items: [
+        {
+          type: 'category',
+          key: 'guide-start',
+          label: '开始使用',
+          collapsed: false,
+          items: [
+            {type: 'doc', id: 'installation', key: 'installation'},
+            {type: 'doc', id: 'download-game', key: 'download-game'},
+          ],
+        },
+        {
+          type: 'category',
+          key: 'guide-content',
+          label: '版本与内容',
+          collapsed: false,
+          items: [
+            {type: 'doc', id: 'version-settings', key: 'version-settings'},
+            {type: 'doc', id: 'mods', key: 'mods'},
+            {type: 'doc', id: 'modpacks', key: 'modpacks'},
+            {type: 'doc', id: 'resource-packs', key: 'resource-packs'},
+          ],
+        },
+        {
+          type: 'category',
+          key: 'guide-controls',
+          label: '操控',
+          collapsed: false,
+          items: [
+            {type: 'doc', id: 'controls', key: 'controls'},
+            {type: 'doc', id: 'input', key: 'input'},
+          ],
+        },
+        {
+          type: 'category',
+          key: 'guide-graphics-online',
+          label: '画面与联机',
+          collapsed: false,
+          items: [
+            {type: 'doc', id: 'renderers', key: 'renderers'},
+            {type: 'doc', id: 'multiplayer', key: 'multiplayer'},
+          ],
+        },
+        {
+          type: 'category',
+          key: 'guide-settings',
+          label: '设置与排错',
+          collapsed: false,
+          items: [
+            {type: 'doc', id: 'launcher-settings', key: 'launcher-settings'},
+            {type: 'doc', id: 'troubleshooting', key: 'troubleshooting'},
+          ],
+        },
+      ],
+    },
+    {
+      type: 'category',
       key: 'account',
       label: '账户',
       collapsed: false,
