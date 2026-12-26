@@ -27,6 +27,8 @@ GitHub 仓库是公开仓库，`git-sync` 直接匿名拉取即可，不需要 G
 
 CNB `main` 收到同步后的 push 时，会通过 `cnbcool/webhook` 插件调用 EdgeOne Makers 的固定 Webhook 地址，触发 `fcl.miawa.cn` 的构建部署。
 
+每周一 09:00（Asia/Shanghai）CNB 定时任务 `crontab: 0 9 * * 1` 会运行 `npc:go` 文档同步助手：检查 FCL 源码更新、运行 `npm run sync:data`、更新中英文文档并构建，然后推送到 GitHub main；推送后经 GitHub Actions → CNB 同步 → EdgeOne 自动部署。
+
 ## 手动触发
 
 ```bash

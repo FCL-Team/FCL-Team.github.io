@@ -42,3 +42,28 @@ main:
                 "buildUser": "{{ CNB_BUILD_USER }}",
                 "pipelineName": "{{ CNB_PIPELINE_NAME }}"
               }
+
+  # Weekly: check FoldCraftLauncher source updates, sync release data and docs.
+  "crontab: 0 9 * * 1":
+    - name: weekly-source-docs-sync
+      imports: https://cnb.cool/leemwood/fcl-secrets/-/blob/main/github.yml
+      docker:
+        image: cnbcool/default-npc:latest
+      stages:
+        - name: npc go
+          type: npc:go
+          options:
+            role: 文档同步助手
+            systemPrompt: |
+              你是 FCL 官网的文档与版本数据维护助手。当前工作区是 FCL 官网仓库（CNB leemwood/FCLWebsite，与 GitHub FCL-Team/FCL-Team.github.io 的 main 同步）。
+              你熟悉 Docusaurus 3、FCL 启动器源码与项目文档结构；改动前先检查 git 状态，不丢弃已有改动；所有结论以源码为准，不编造功能。
+            userPrompt: |
+              执行每周例行维护：
+              1. 检查 GitHub 源码仓库 FCL-Team/FoldCraftLauncher 自上次检查以来的新提交（可 git clone --depth=50 https://github.com/FCL-Team/FoldCraftLauncher.git 或使用 GitHub API），重点关注用户可见功能、界面文案、设置项和版本变化。
+              2. 当前工作区是官网仓库。先执行 git fetch https://x-access-token:$GH_TOKEN@github.com/FCL-Team/FCL-Team.github.io.git main:refs/remotes/gh/main，确认本地 main 与 gh/main 同步；如落后则 rebase。
+              3. 运行 NODE_OPTIONS=--use-system-ca npm run sync:data 更新 src/data/releases.json、contributors.json 及相关头像资源，检查 diff。若缺少 node_modules 先执行 npm ci。
+              4. 对照源码更新文档：docs/ 中文文档与 i18n/en/docusaurus-plugin-content-docs/current/ 英文镜像，重点检查 12 篇用户文档（installation、download-game、version-settings、mods、modpacks、resource-packs、controls、input、renderers、multiplayer、launcher-settings、troubleshooting）以及开发者文档；如新增或改名文档，同步更新 sidebars.js 和 i18n/en/docusaurus-plugin-content-docs/current.json。中英文必须同步。
+              5. 文档构建注意：正文中尖括号占位符用反引号包裹或转义；frontmatter 的 description 含「冒号+空格」时必须加双引号。
+              6. 运行 npm run build 验证中英双语构建通过；如失败请修复。
+              7. 检查 git diff 后提交（如 chore(data): sync release data、docs: update ...），并使用 GH_TOKEN 推送到 GitHub main：git push https://x-access-token:$GH_TOKEN@github.com/FCL-Team/FCL-Team.github.io.git HEAD:main 。GH_TOKEN 由 imports 注入，不要打印或提交它。推送后 GitHub Actions 会同步 CNB 并触发 EdgeOne 部署。
+              8. 如无源码或版本变化，不要产生空提交；最后简要报告源码变化、改了哪些文件、构建与推送结果。遇到无法自动判断的源码变更或需要用户确认的设计改动，说明并保留给用户确认。
