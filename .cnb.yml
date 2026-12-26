@@ -17,6 +17,15 @@ $:
             force: true
 
 # CNB main push -> notify EdgeOne Makers to build and deploy fcl.miawa.cn.
+  api_trigger_test_weekly_secret:
+    - name: test-weekly-secret
+      imports: https://cnb.cool/leemwood/fcl-secrets/-/blob/main/github.yml
+      stages:
+        - name: check secret import
+          script: |
+            if [ -n "$GH_TOKEN" ]; then echo GH_TOKEN_OK; else echo GH_TOKEN_MISSING; exit 1; fi
+
+
 main:
   push:
     - name: deploy-edgeone
