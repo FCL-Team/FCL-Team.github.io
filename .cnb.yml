@@ -17,6 +17,18 @@ $:
             force: true
 
 # CNB main push -> notify EdgeOne Makers to build and deploy fcl.miawa.cn.
+  api_trigger_test_weekly_npc:
+    - name: test-weekly-npc
+      docker:
+        image: cnbcool/default-npc:latest
+      stages:
+        - name: npc go
+          type: npc:go
+          options:
+            role: 文档同步助手
+            systemPrompt: 你是测试助手。
+            userPrompt: 请只回复 OK，不要修改任何文件。
+
   api_trigger_test_weekly_secret:
     - name: test-weekly-secret
       imports: https://cnb.cool/leemwood/fcl-secrets/-/blob/main/github.yml
