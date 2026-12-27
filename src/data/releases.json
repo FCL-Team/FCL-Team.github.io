@@ -1,64 +1,69 @@
 {
-  "generatedAt": "2026-12-26T10:44:45.236Z",
+  "generatedAt": "2026-12-27T10:50:20.842Z",
   "source": "https://github.com/FCL-Team/FoldCraftLauncher",
   "stats": {
-    "stars": 5443,
-    "forks": 425,
+    "stars": 5455,
+    "forks": 429,
     "contributors": 34,
-    "releases": 205,
-    "totalDownloads": 10028870
+    "releases": 206,
+    "totalDownloads": 10046765
   },
   "latest": {
-    "tag": "1.3.5.4",
-    "versionName": "1.3.5.4",
-    "versionCode": 1354,
-    "date": "2026.12.22",
-    "publishedAt": "2026-12-22T02:38:17Z",
-    "releaseUrl": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.5.4",
-    "netdiskUrl": "https://pan.quark.cn/s/47b6f9388cbb",
+    "tag": "1.3.5.5",
+    "versionName": "1.3.5.5",
+    "versionCode": 1355,
+    "date": "2026.12.27",
+    "publishedAt": "2026-12-27T02:31:02Z",
+    "releaseUrl": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.5.5",
+    "netdiskUrl": "https://pan.quark.cn/s/caf6e2e53d36",
     "changelog": {
-      "en": "(Translated from Chinese by AI)\n1. Added built-in game version data for the 26.4 and 26.4.1 series\n2. Rewrote the in-game log window with RecyclerView, batching log updates on the UI thread to improve output performance (#2115)\n3. Fixed the home screen skin preview disappearing after screen lock or going to the background (#2058 #2096)\n4. Fixed the error state on download detail and mod info pages being overwritten by the loading state when a request fails (#2107)\n5. Fixed new entries at the top being invisible when the version list is scrolled to the top",
-      "zh": "(若启动器内下载缓慢请使用网盘下载,64位的请下载arm64，不知道该下哪个的请下载all）\n1.新增 26.4 与 26.4.1 系列内置游戏版本数据\n2.使用 RecyclerView 重写游戏内日志窗口，UI 线程批量刷新日志以优化输出性能 (#2115)\n3.修复首页皮肤预览在熄屏或切后台后消失的问题 (#2058 #2096)\n4.修复下载详情页与模组信息页请求失败时错误状态被加载状态覆盖的问题 (#2107)\n5.修复版本列表贴顶时顶部新增条目不可见的问题"
+      "en": "(Translated from Chinese by AI)\n1. Added mod list search matching file name, local name, current display name, remote title and localized project names, with matching entries inserted incrementally once remote info loads (#2121)\n2. Added forwarding of native fatal errors to the game log, including abort messages, assert locations and mapped libraries (#2099)\n3. Fixed pagination state and search results getting mixed up after switching download modes (#2122 #2124)\n4. Fixed a crash on some devices lacking the DEVICE_POWER permission when returning to the home screen\n5. Updated Indonesian translations",
+      "zh": "(若启动器内下载缓慢请使用网盘下载,64位的请下载arm64，不知道该下哪个的请下载all）\n1.新增模组列表搜索支持按文件名、本地名称、显示名、远端标题与本地化项目名匹配，远端信息加载后增量补入命中的条目 (#2121)\n2.新增将 native 致命错误转发到游戏日志，输出 abort 消息、assert 位置与映射库信息 (#2099)\n3.修复下载页切换模式后分页状态与搜索结果错乱的问题 (#2122 #2124)\n4.修复部分缺少 DEVICE_POWER 权限的设备在返回桌面时崩溃的问题\n5.更新印尼语翻译"
     },
     "assets": [
       {
         "arch": "arm64-v8a",
-        "name": "FCL-release-1.3.5.4-arm64-v8a.apk",
-        "size": 167228104,
-        "downloads": 35535,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.4/FCL-release-1.3.5.4-arm64-v8a.apk"
+        "name": "FCL-release-1.3.5.5-arm64-v8a.apk",
+        "size": 167232188,
+        "downloads": 5774,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.5/FCL-release-1.3.5.5-arm64-v8a.apk"
       },
       {
         "arch": "all",
-        "name": "FCL-release-1.3.5.4-all.apk",
-        "size": 315211906,
-        "downloads": 6561,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.4/FCL-release-1.3.5.4-all.apk"
+        "name": "FCL-release-1.3.5.5-all.apk",
+        "size": 315220026,
+        "downloads": 653,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.5/FCL-release-1.3.5.5-all.apk"
       },
       {
         "arch": "armeabi-v7a",
-        "name": "FCL-release-1.3.5.4-armeabi-v7a.apk",
-        "size": 160334214,
-        "downloads": 806,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.4/FCL-release-1.3.5.4-armeabi-v7a.apk"
+        "name": "FCL-release-1.3.5.5-armeabi-v7a.apk",
+        "size": 160338170,
+        "downloads": 111,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.5/FCL-release-1.3.5.5-armeabi-v7a.apk"
       },
       {
         "arch": "x86_64",
-        "name": "FCL-release-1.3.5.4-x86_64.apk",
-        "size": 172155582,
-        "downloads": 783,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.4/FCL-release-1.3.5.4-x86_64.apk"
+        "name": "FCL-release-1.3.5.5-x86_64.apk",
+        "size": 172159750,
+        "downloads": 107,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.5/FCL-release-1.3.5.5-x86_64.apk"
       },
       {
         "arch": "x86",
-        "name": "FCL-release-1.3.5.4-x86.apk",
-        "size": 162263759,
-        "downloads": 333,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.4/FCL-release-1.3.5.4-x86.apk"
+        "name": "FCL-release-1.3.5.5-x86.apk",
+        "size": 162268011,
+        "downloads": 43,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.5/FCL-release-1.3.5.5-x86.apk"
       }
     ]
   },
   "recent": [
+    {
+      "tag": "1.3.5.4",
+      "publishedAt": "2026-12-22T02:38:17Z",
+      "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.5.4"
+    },
     {
       "tag": "1.3.5.3",
       "publishedAt": "2026-12-17T05:11:12Z",
@@ -83,11 +88,6 @@
       "tag": "1.3.4.9",
       "publishedAt": "2026-11-27T04:00:40Z",
       "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.4.9"
-    },
-    {
-      "tag": "1.3.4.8",
-      "publishedAt": "2026-11-22T03:03:46Z",
-      "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.4.8"
     }
   ]
 }
