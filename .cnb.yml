@@ -17,44 +17,7 @@ $:
             force: true
 
 # CNB main push -> notify EdgeOne Makers to build and deploy fcl.miawa.cn.
-  api_trigger_test_weekly_npc:
-    - name: test-weekly-npc
-      docker:
-        image: cnbcool/default-npc:latest
-      stages:
-        - name: npc go
-          type: npc:go
-          options:
-            systemPrompt: 你是测试助手。
-            userPrompt: 请只回复 OK，不要修改任何文件。
-
-  api_trigger_test_weekly_secret:
-    - name: test-weekly-secret
-      imports: https://cnb.cool/leemwood/fcl-secrets/-/blob/main/github.yml
-      stages:
-        - name: check secret import
-          script: |
-            if [ -n "$GH_TOKEN" ]; then echo GH_TOKEN_OK; else echo GH_TOKEN_MISSING; exit 1; fi
-
-
-main:
-  push:
-    - name: deploy-edgeone
-      stages:
-        - name: notify edgeone
-          image: cnbcool/webhook
-          settings:
-            urls:
-              - https://api.edgeone.ai/eo/pages/hook/cnb
-            method: POST
-            content_type: application/json
-            template: |
-              {
-                "repoName": "{{ CNB_REPO_NAME }}",
-                "repoUrl": "{{ CNB_REPO_URL_HTTPS }}",
-                "branch": "{{ CNB_BRANCH }}",
-                "commit": "{{ CNB_COMMIT_SHORT }}",
-                "commitMessage": "{{ CNB_COMMIT_MESSAGE }}",
+MIT_MESSAGE }}",
                 "committer": "{{ CNB_COMMITTER }}",
                 "event": "{{ CNB_EVENT }}",
                 "buildId": "{{ CNB_BUILD_ID }}",
