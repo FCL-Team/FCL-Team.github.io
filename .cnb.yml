@@ -17,7 +17,24 @@ $:
             force: true
 
 # CNB main push -> notify EdgeOne Makers to build and deploy fcl.miawa.cn.
-MIT_MESSAGE }}",
+main:
+  push:
+    - name: deploy-edgeone
+      stages:
+        - name: notify edgeone
+          image: cnbcool/webhook
+          settings:
+            urls:
+              - https://api.edgeone.ai/eo/pages/hook/cnb
+            method: POST
+            content_type: application/json
+            template: |
+              {
+                "repoName": "{{ CNB_REPO_NAME }}",
+                "repoUrl": "{{ CNB_REPO_URL_HTTPS }}",
+                "branch": "{{ CNB_BRANCH }}",
+                "commit": "{{ CNB_COMMIT_SHORT }}",
+                "commitMessage": "{{ CNB_COMMIT_MESSAGE }}",
                 "committer": "{{ CNB_COMMITTER }}",
                 "event": "{{ CNB_EVENT }}",
                 "buildId": "{{ CNB_BUILD_ID }}",
@@ -35,7 +52,7 @@ MIT_MESSAGE }}",
       stages:
         - name: npc go
           type: npc:go
-          options:
+          options:
             systemPrompt: |
               你是 FCL 官网的文档与版本数据维护助手。当前工作区是 FCL 官网仓库（CNB leemwood/FCLWebsite，与 GitHub FCL-Team/FCL-Team.github.io 的 main 同步）。
               你熟悉 Docusaurus 3、FCL 启动器源码与项目文档结构；改动前先检查 git 状态，不丢弃已有改动；所有结论以源码为准，不编造功能。
