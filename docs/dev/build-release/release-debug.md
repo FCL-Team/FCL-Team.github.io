@@ -156,7 +156,7 @@ graph TB
 |---|---|---|
 | `type` | string | 发布类型，当前值为 `"release"` |
 | `versionCode` | int | 数值版号，与 `defaultConfig.versionCode` 一致 |
-| `versionName` | string | 字符串版号（如 `1.3.5.3`），与 `defaultConfig.versionName` 一致 |
+| `versionName` | string | 字符串版号（如 `1.3.5.5`），与 `defaultConfig.versionName` 一致 |
 | `date` | string | 发布日期，格式 `yyyy.MM.dd` |
 | `description[]` | array of `{lang, text}` | 多语言变更说明，`lang` 取 `en` / `zh_CN`，`text` 为换行分隔的正文 |
 | `netdiskUrl` | string | 网盘直链备用地址 |
@@ -173,7 +173,7 @@ graph TB
 
 ### 产物位置与多 ABI 合并策略
 
-`splits.abi` 在 `arch != "all"` 时启用并按 `arch` 映射 include 单一 ABI；`androidComponents.onVariants` 中把产物文件名重命名为 `FCL-{buildType}-{versionName}-{abi}.apk`。因此在 `FCL/build/outputs/apk/*/*` 下，产物按 `buildType` 与 ABI 分层，例如 `debug/app-debug-1.3.5.3-arm64-v8a.apk`、`release/app-release-1.3.5.3-all.apk`。
+`splits.abi` 在 `arch != "all"` 时启用并按 `arch` 映射 include 单一 ABI；`androidComponents.onVariants` 中把产物文件名重命名为 `FCL-{buildType}-{versionName}-{abi}.apk`。因此在 `FCL/build/outputs/apk/*/*` 下，产物按 `buildType` 与 ABI 分层，例如 `debug/app-debug-1.3.5.5-arm64-v8a.apk`、`release/app-release-1.3.5.5-all.apk`。
 
 需要注意的两点：
 

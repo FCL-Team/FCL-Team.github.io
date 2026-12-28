@@ -48,7 +48,7 @@ The left side holds filters and actions, and the right side shows the mod list:
 - **Check updates**: check all mods for updates; once you select rows, the button checks only the selection.
 - **Sort**: by default, name, file name, size or modified time.
 - **Refresh**: scan the mod folder again.
-- **Search**: filter the list by name.
+- **Search**: filter the list by file name, local name, current display name, remote title and localized project names. Prefix the query with `regex:` to match by regular expression. Mods that match only after their remote details load are added to the results automatically.
 
 Tap a mod to view its details; the checkbox on the left of a row enables or disables the mod. If a mod has a backup of an older version, a **Rollback** button appears and restores it.
 

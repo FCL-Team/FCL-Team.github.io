@@ -191,7 +191,7 @@ sequenceDiagram
 ### Release pipeline and version_map.json
 - `version_map.json` is a JSON array; each entry contains the `type`, `versionCode`, `versionName`, `date`, `description` (a list of multilingual texts), `netdiskUrl` and `url` fields. In the CI workflow, changes to `version_map.json` are ignored by path so that they do not trigger a build.
 - `FCL/build.gradle.kts` provides the `updateMap` task, which replaces the `versionCode`, `versionName`, `date` and `url` fields in the map file according to the current `defaultConfig` and the system date, keeping the manifest consistent with the in-app version.
-- The default values of `versionCode`/`versionName` are set to `1353`/`1.3.5.3` in `defaultConfig`.
+- The default values of `versionCode`/`versionName` are set to `1355`/`1.3.5.5` in `defaultConfig`.
 
 ```mermaid
 erDiagram

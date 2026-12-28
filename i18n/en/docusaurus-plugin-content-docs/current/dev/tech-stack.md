@@ -297,7 +297,7 @@ flowchart LR
 `version_map.json` is a JSON array in which each record represents one released version, with fields including `type`, `versionCode`, `versionName`, `date`, `description` (a multilingual array), `netdiskUrl` and `url`. Its key mechanisms:
 
 - `FCL/build.gradle.kts` registers a task named `updateMap`; at build time it **regex-replaces** the placeholder fragments in the template file according to `android.defaultConfig.versionCode` / `versionName` and the current date, writing the final version information.
-- `versionCode = 1353` and `versionName = "1.3.5.3"` for the `release` and `debug` build types stay consistent with the first record of `version_map.json`.
+- `versionCode = 1355` and `versionName = "1.3.5.5"` for the `release` and `debug` build types stay consistent with the first record of `version_map.json`.
 - This means `version_map.json` is not a manually maintained double-written list, but a source of release metadata automatically derived from the build configuration by a Gradle task.
 
 ```mermaid

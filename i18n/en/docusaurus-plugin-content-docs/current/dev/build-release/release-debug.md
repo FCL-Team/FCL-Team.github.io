@@ -156,7 +156,7 @@ Regarding `minSdk`, the documentation describes it as `minSdk 26 ≥ 24`, i.e. t
 |---|---|---|
 | `type` | string | Release type, currently `"release"` |
 | `versionCode` | int | Numeric version code, consistent with `defaultConfig.versionCode` |
-| `versionName` | string | String version name (such as `1.3.5.3`), consistent with `defaultConfig.versionName` |
+| `versionName` | string | String version name (such as `1.3.5.5`), consistent with `defaultConfig.versionName` |
 | `date` | string | Release date in the format `yyyy.MM.dd` |
 | `description[]` | array of `{lang, text}` | Multilingual change notes, where `lang` is `en` / `zh_CN` and `text` is the newline-separated body |
 | `netdiskUrl` | string | Backup direct link on a netdisk |
@@ -173,7 +173,7 @@ Syncing to the mirror repository is handled by `.github/workflows/sync-version-m
 
 ### Artifact locations and multi-ABI merging strategy
 
-`splits.abi` is enabled when `arch != "all"` and includes a single ABI according to the `arch` mapping; `androidComponents.onVariants` renames the artifact file to `FCL-{buildType}-{versionName}-{abi}.apk`. Artifacts are therefore layered by `buildType` and ABI under `FCL/build/outputs/apk/*/*`, for example `debug/app-debug-1.3.5.3-arm64-v8a.apk` and `release/app-release-1.3.5.3-all.apk`.
+`splits.abi` is enabled when `arch != "all"` and includes a single ABI according to the `arch` mapping; `androidComponents.onVariants` renames the artifact file to `FCL-{buildType}-{versionName}-{abi}.apk`. Artifacts are therefore layered by `buildType` and ABI under `FCL/build/outputs/apk/*/*`, for example `debug/app-debug-1.3.5.5-arm64-v8a.apk` and `release/app-release-1.3.5.5-all.apk`.
 
 Two points to note:
 

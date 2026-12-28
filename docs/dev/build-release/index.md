@@ -191,7 +191,7 @@ sequenceDiagram
 ### 发布管线与 version_map.json
 - `version_map.json` 是一个 JSON 数组，每个条目含 `type`、`versionCode`、`versionName`、`date`、`description`（多语言文本列表）、`netdiskUrl`、`url` 字段。CI 工作流中通过路径忽略 `version_map.json` 变更不触发构建。
 - `FCL/build.gradle.kts` 提供了 `updateMap` 任务，会将 map 文件中的 `versionCode`、`versionName`、`date`、`url` 字段按当前 `defaultConfig` 与系统日期进行替换，保持清单与应用内版本一致。
-- `versionCode`/`versionName` 默认值在 `defaultConfig` 中设置为 `1353`/`1.3.5.3`。
+- `versionCode`/`versionName` 默认值在 `defaultConfig` 中设置为 `1355`/`1.3.5.5`。
 
 ```mermaid
 erDiagram

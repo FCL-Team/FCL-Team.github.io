@@ -297,7 +297,7 @@ flowchart LR
 `version_map.json` 是一个 JSON 数组，每条记录代表一个发行版本，字段包括 `type`、`versionCode`、`versionName`、`date`、`description`（多语言数组）、`netdiskUrl`、`url`。其关键机制：
 
 - `FCL/build.gradle.kts` 注册了名为 `updateMap` 的任务，构建时依据 `android.defaultConfig.versionCode` / `versionName` 和当前日期，**正则替换**模板文件中的占位片段，写入最终版本信息。
-- `release` 与 `debug` 构建类型的 `versionCode = 1353`、`versionName = "1.3.5.3"` 与 `version_map.json` 的首条记录保持一致。
+- `release` 与 `debug` 构建类型的 `versionCode = 1355`、`versionName = "1.3.5.5"` 与 `version_map.json` 的首条记录保持一致。
 - 这意味着 `version_map.json` 不是手动维护的双写清单，而是由 Gradle 任务从构建配置自动派生的发布元数据来源。
 
 ```mermaid
