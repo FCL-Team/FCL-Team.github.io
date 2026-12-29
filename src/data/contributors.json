@@ -1,7 +1,7 @@
 [
   {
     "login": "ShirosakiMio",
-    "contributions": 2324,
+    "contributions": 2326,
     "avatar": "/img/contributors/ShirosakiMio.png",
     "url": "https://github.com/ShirosakiMio"
   },
@@ -19,7 +19,7 @@
   },
   {
     "login": "weblate",
-    "contributions": 38,
+    "contributions": 39,
     "avatar": "/img/contributors/weblate.png",
     "url": "https://github.com/weblate"
   },
@@ -130,6 +130,12 @@
     "contributions": 1,
     "avatar": "/img/contributors/mihoy3rd.png",
     "url": "https://github.com/mihoy3rd"
+  },
+  {
+    "login": "zzy89216-gif",
+    "contributions": 1,
+    "avatar": "/img/contributors/zzy89216-gif.png",
+    "url": "https://github.com/zzy89216-gif"
   },
   {
     "login": "xuexi8813",
