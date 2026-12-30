@@ -373,13 +373,15 @@
   "i18n/en/docusaurus-plugin-content-docs/current/dev/core-modules/activity-settings.md": [
     {
       "login": "leemwood",
-      "avatar": "/img/contributors/leemwood.png"
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
     }
   ],
   "i18n/en/docusaurus-plugin-content-docs/current/dev/core-modules/auth-download.md": [
     {
       "login": "leemwood",
-      "avatar": "/img/contributors/leemwood.png"
+      "avatar": "/img/contributors/leemwood.png",
+      "url": "https://github.com/leemwood"
     }
   ],
   "i18n/en/docusaurus-plugin-content-docs/current/dev/core-modules/com-mio.md": [
