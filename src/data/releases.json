@@ -1,64 +1,69 @@
 {
-  "generatedAt": "2026-12-31T11:45:56.606Z",
+  "generatedAt": "2027-01-01T11:59:20.970Z",
   "source": "https://github.com/FCL-Team/FoldCraftLauncher",
   "stats": {
-    "stars": 5479,
-    "forks": 440,
+    "stars": 5500,
+    "forks": 450,
     "contributors": 35,
-    "releases": 206,
-    "totalDownloads": 10078578
+    "releases": 207,
+    "totalDownloads": 10112672
   },
   "latest": {
-    "tag": "1.3.5.5",
-    "versionName": "1.3.5.5",
-    "versionCode": 1355,
-    "date": "2026.12.27",
-    "publishedAt": "2026-12-27",
-    "releaseUrl": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.5.5",
-    "netdiskUrl": "https://pan.quark.cn/s/caf6e2e53d36",
+    "tag": "1.3.5.6",
+    "versionName": "1.3.5.6",
+    "versionCode": 1356,
+    "date": "2027.01.01",
+    "publishedAt": "2027-01-01T02:34:18Z",
+    "releaseUrl": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.5.6",
+    "netdiskUrl": "https://pan.quark.cn/s/bb024767b262",
     "changelog": {
-      "en": "(Translated from Chinese by AI)\n1. Added mod list search matching file name, local name, current display name, remote title and localized project names, with matching entries inserted incrementally once remote info loads (#2121)\n2. Added forwarding of native fatal errors to the game log, including abort messages, assert locations and mapped libraries (#2099)\n3. Fixed pagination state and search results getting mixed up after switching download modes (#2122 #2124)\n4. Fixed a crash on some devices lacking the DEVICE_POWER permission when returning to the home screen\n5. Updated Indonesian translations",
-      "zh": "(若启动器内下载缓慢请使用网盘下载,64位的请下载arm64，不知道该下哪个的请下载all）\n1.新增模组列表搜索支持按文件名、本地名称、显示名、远端标题与本地化项目名匹配，远端信息加载后增量补入命中的条目 (#2121)\n2.新增将 native 致命错误转发到游戏日志，输出 abort 消息、assert 位置与映射库信息 (#2099)\n3.修复下载页切换模式后分页状态与搜索结果错乱的问题 (#2122 #2124)\n4.修复部分缺少 DEVICE_POWER 权限的设备在返回桌面时崩溃的问题\n5.更新印尼语翻译"
+      "en": "(Translated from Chinese by AI)\n1. Optimized network request caching: added support for Last-Modified conditional requests and max-age expiration, reusing cached entries after expiration via If-Modified-Since validation (#2120)\n2. Optimized mod update checks: requests now use gzip by default, Modrinth version lists are filtered by game version, and CurseForge batch-matches fingerprints and reuses file lists (#2119)\n3. Fixed one-click dependency downloads selecting files based on all loaders declared by the selected mod version; files are now selected by the target instance's actual loaders (#2129 #2132)\n4. Fixed the mod list showing the Chinese translation prefix in non-Chinese interfaces\n5. Updated Indonesian translations",
+      "zh": "(若启动器内下载缓慢请使用网盘下载,64位的请下载arm64，不知道该下哪个的请下载all）\n1.优化网络请求缓存：支持 Last-Modified 条件请求与 max-age 有效期，过期后通过 If-Modified-Since 校验复用缓存 (#2120)\n2.优化模组更新检查：请求默认启用 gzip，Modrinth 版本列表按游戏版本过滤，CurseForge 批量匹配指纹并复用文件列表 (#2119)\n3.修复一键下载前置时按所选模组标注的全部加载器选文件的问题，改为按目标实例实际加载器选择 (#2129 #2132)\n4.修复非中文界面下模组列表仍显示中文翻译前缀的问题\n5.更新印尼语翻译"
     },
     "assets": [
       {
         "arch": "arm64-v8a",
-        "name": "FCL-release-1.3.5.5-arm64-v8a.apk",
-        "size": 167232188,
-        "downloads": 25713,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.5/FCL-release-1.3.5.5-arm64-v8a.apk"
+        "name": "FCL-release-1.3.5.6-arm64-v8a.apk",
+        "size": 167246216,
+        "downloads": 7233,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.6/FCL-release-1.3.5.6-arm64-v8a.apk"
       },
       {
         "arch": "all",
-        "name": "FCL-release-1.3.5.5-all.apk",
-        "size": 315220026,
-        "downloads": 5712,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.5/FCL-release-1.3.5.5-all.apk"
+        "name": "FCL-release-1.3.5.6-all.apk",
+        "size": 315234054,
+        "downloads": 779,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.6/FCL-release-1.3.5.6-all.apk"
       },
       {
         "arch": "armeabi-v7a",
-        "name": "FCL-release-1.3.5.5-armeabi-v7a.apk",
-        "size": 160338170,
-        "downloads": 567,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.5/FCL-release-1.3.5.5-armeabi-v7a.apk"
+        "name": "FCL-release-1.3.5.6-armeabi-v7a.apk",
+        "size": 160352198,
+        "downloads": 129,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.6/FCL-release-1.3.5.6-armeabi-v7a.apk"
       },
       {
         "arch": "x86_64",
-        "name": "FCL-release-1.3.5.5-x86_64.apk",
-        "size": 172159750,
-        "downloads": 509,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.5/FCL-release-1.3.5.5-x86_64.apk"
+        "name": "FCL-release-1.3.5.6-x86_64.apk",
+        "size": 172173778,
+        "downloads": 90,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.6/FCL-release-1.3.5.6-x86_64.apk"
       },
       {
         "arch": "x86",
-        "name": "FCL-release-1.3.5.5-x86.apk",
-        "size": 162268011,
-        "downloads": 248,
-        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.5/FCL-release-1.3.5.5-x86.apk"
+        "name": "FCL-release-1.3.5.6-x86.apk",
+        "size": 162282039,
+        "downloads": 35,
+        "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/download/1.3.5.6/FCL-release-1.3.5.6-x86.apk"
       }
     ]
   },
   "recent": [
+    {
+      "tag": "1.3.5.5",
+      "publishedAt": "2026-12-27T02:31:02Z",
+      "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.5.5"
+    },
     {
       "tag": "1.3.5.4",
       "publishedAt": "2026-12-22T02:38:17Z",
@@ -83,11 +88,6 @@
       "tag": "1.3.5.0",
       "publishedAt": "2026-12-02T03:21:14Z",
       "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.5.0"
-    },
-    {
-      "tag": "1.3.4.9",
-      "publishedAt": "2026-11-27T04:00:40Z",
-      "url": "https://github.com/FCL-Team/FoldCraftLauncher/releases/tag/1.3.4.9"
     }
   ]
 }
